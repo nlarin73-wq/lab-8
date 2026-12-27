@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Игра «Угадай число» и формы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Блок игры из ЛР 6 -->
+    <main class="game">
+        <h1 class="game__title" id="main-title" title="Нажмите, чтобы сменить цвет">Угадай число 🎲</h1>
+        <p class="game__text">Компьютер загадал число. У вас 5 попыток, чтобы его угадать, а подсказки «больше» и «меньше» помогут.</p>
+        <button class="game__btn" id="start-btn" type="button">Играть</button>
+    </main>
+
+    <!-- Блок 1: форма заказа обратного звонка (валидация атрибутами HTML5) -->
+    <section class="card" id="callback">
+        <h2 class="card__title">Заказ обратного звонка</h2>
+        <p class="card__text">Оставьте номер, и мы перезвоним в удобное для вас время.</p>
+
+        <form class="form" id="callback-form" action="#" method="post">
+            <div class="field">
+                <label class="field__label" for="cb-name">Имя *</label>
+                <input class="field__input" type="text" id="cb-name" name="name"
+                       placeholder="Анна" required minlength="2" maxlength="40"
+                       pattern="[A-Za-zА-Яа-яЁё\s\-]{2,40}"
+                       title="От 2 до 40 символов: только буквы, пробел и дефис">
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="cb-phone">Телефон *</label>
+                <input class="field__input" type="tel" id="cb-phone" name="phone"
+                       placeholder="+7 (999) 123-45-67" required
+                       pattern="\+?[0-9\s\-\(\)]{10,18}"
+                       title="От 10 до 18 символов: цифры, пробелы, дефисы, скобки, в начале может быть +">
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="cb-time">Удобное время звонка (с 9:00 до 21:00) *</label>
+                <input class="field__input" type="time" id="cb-time" name="time"
+                       required min="09:00" max="21:00">
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="cb-topic">Тема обращения *</label>
+                <select class="field__input" id="cb-topic" name="topic" required>
+                    <option value="">Выберите тему</option>
+                    <option value="order">Оформление заказа</option>
+                    <option value="support">Техническая поддержка</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="cb-comment">Комментарий (необязательно, от 10 символов)</label>
+                <textarea class="field__input field__input--area" id="cb-comment" name="comment"
+                          rows="3" minlength="10" maxlength="200"
+                          placeholder="Коротко опишите вопрос"></textarea>
+                <span class="field__counter" id="cb-counter">Осталось символов: 200</span>
+            </div>
+
+            <label class="check">
+                <input type="checkbox" name="agree" required>
+                <span>Согласен на обработку персональных данных *</span>
+            </label>
+
+            <button class="game__btn form__btn" type="submit">Заказать звонок</button>
+        </form>
+    </section>
+
+    <!-- Блок 2: подписка на рассылку (валидация на чистом JS) -->
+    <section class="card" id="subscribe">
+        <h2 class="card__title">Подписка на рассылку</h2>
+        <p class="card__text">Присылаем новости об играх и новые подборки раз в неделю.</p>
+
+        <!-- novalidate отключает встроенную проверку браузера -->
+        <form class="form" id="subscribe-form" action="#" method="post" novalidate>
+            <div class="field">
+                <label class="field__label" for="sub-name">Имя</label>
+                <input class="field__input" type="text" id="sub-name" name="name" placeholder="Анна">
+                <span class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="sub-email">Email</label>
+                <input class="field__input" type="email" id="sub-email" name="email" placeholder="name@example.com">
+                <span class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="sub-age">Возраст</label>
+                <input class="field__input" type="number" id="sub-age" name="age" placeholder="18">
+                <span class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="sub-topic">Тема рассылки</label>
+                <select class="field__input" id="sub-topic" name="topic">
+                    <option value="">Выберите тему</option>
+                    <option value="Новости">Новости</option>
+                    <option value="Акции и скидки">Акции и скидки</option>
+                    <option value="Подборки игр">Подборки игр</option>
+                </select>
+                <span class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label class="check">
+                    <input type="checkbox" id="sub-agree" name="agree">
+                    <span>Согласен получать письма</span>
+                </label>
+                <span class="field__error"></span>
+            </div>
+
+            <button class="game__btn form__btn" type="submit">Подписаться</button>
+        </form>
+
+        <!-- Сюда выводятся считанные данные -->
+        <div class="result" id="subscribe-result" hidden></div>
+    </section>
+
+    <script src="script.js"></script>
+    <script src="forms.js"></script>
+</body>
+</html>
